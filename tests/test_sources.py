@@ -20,7 +20,7 @@ class TestInScopeSources:
 
     def test_expected_member_count(self) -> None:
         # NIST x1 + Microsoft x3 + Sun x1
-        assert len(sources.in_scope_sources()) == 5
+        assert len(sources.in_scope_sources()) == 6
 
     def test_all_tagged_xsd_1_0(self) -> None:
         assert all(s.xsd_version == "1.0" for s in sources.in_scope_sources())
@@ -29,7 +29,7 @@ class TestInScopeSources:
         by_contributor: dict[str, int] = {}
         for s in sources.in_scope_sources():
             by_contributor[s.contributor] = by_contributor.get(s.contributor, 0) + 1
-        assert by_contributor == {"NIST": 1, "Microsoft": 3, "Sun": 1}
+        assert by_contributor == {"Arelle": 1, "NIST": 1, "Microsoft": 3, "Sun": 1}
 
     def test_microsoft_members_use_xml_extension(self) -> None:
         ms = [s for s in sources.in_scope_sources() if s.contributor == "Microsoft"]

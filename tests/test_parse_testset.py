@@ -11,6 +11,7 @@ from xbrl_xsdtests.parse import TestSetParser
 
 # Authoritative instanceTest counts from parsing the committed test data.
 EXPECTED_COUNTS = {
+    "arelleMeta/gregorianTimezoneCompare.testSet": 28,
     "nistMeta/NISTXMLSchemaDatatypes.testSet": 19217,
     "msMeta/Regex_w3c.xml": 1432,
     "msMeta/DataTypes_w3c.xml": 1187,
